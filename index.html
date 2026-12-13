@@ -3988,6 +3988,9 @@ vertical-align: -.125em;
 <style type="text/css">.quarto-about-trestles .about-entity .about-image { border-radius: 50%; }
 .quarto-about-trestles .about-contents ul li { margin-bottom: 0.7em; }
 .quarto-about-trestles .about-contents h2 { margin-top: 1.8em; }
+
+.about-contents a, .about-contents a:visited, #funding a, #funding a:visited{color:#222;text-decoration:underline;text-decoration-color:#999;text-underline-offset:2px}
+.about-contents a:hover, #funding a:hover{color:#000;text-decoration-color:#000}
 </style>
 </head>
 
@@ -4084,8 +4087,9 @@ vertical-align: -.125em;
 .px-theme > button.on{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 .px-dot{width:.62em;height:.62em;border-radius:50%;display:inline-block;flex:none}
 .px-dot[data-a=S]{background:var(--S)}.px-dot[data-a=P]{background:var(--P)}.px-dot[data-a=T]{background:var(--T)}
-#px-status{font-size:.88em;color:#666;margin:0 0 .3rem;min-height:1.3em}
-#px-status button{all:unset;cursor:pointer;color:#0d6efd;text-decoration:underline}
+#px-status{font-size:.88em;color:#666;margin:0 0 .3rem}
+#px-status:empty{display:none}
+#px-status button{all:unset;cursor:pointer;color:#222;text-decoration:underline;text-underline-offset:2px}
 #px-list{list-style:none;padding:0;margin:0}
 #px-list li{padding:.7rem 0;border-top:1px solid #eee;font-size:.9em;line-height:1.5}
 .px-meta{display:flex;align-items:center;gap:.3rem;margin-bottom:.2rem;font-size:.76em;color:#777;text-transform:uppercase;letter-spacing:.04em}
@@ -4136,7 +4140,7 @@ nav.innerHTML=THEMES.map(t=>`<div class="px-theme"><button data-kind="t" data-id
 function render(){
   const items=P.filter(p=>has(p,sel));
   nav.querySelectorAll("button").forEach(b=>{const on=!!sel&&b.dataset.kind===sel.kind&&b.dataset.id===sel.id;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
-  status.innerHTML=sel?`${items.length} publications · <strong>${sel.kind==="t"?THEMES.find(t=>t.id===sel.id).name:KW[sel.id]}</strong> · <button type="button" id="px-all">Show all</button>`:`All ${P.length} publications`;
+  status.innerHTML=sel?`${items.length} publications · <strong>${sel.kind==="t"?THEMES.find(t=>t.id===sel.id).name:KW[sel.id]}</strong> · <button type="button" id="px-all">Show all</button>`:"";
   const a=document.getElementById("px-all");if(a)a.onclick=()=>{sel=null;render();};
   list.innerHTML=items.map(p=>{
     const dots=[...p.g].map(x=>`<i class="px-dot" data-a="${x}"></i>`).join("");

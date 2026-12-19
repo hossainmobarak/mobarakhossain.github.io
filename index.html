@@ -4090,7 +4090,9 @@ vertical-align: -.125em;
 .px-index button:focus-visible{outline:2px solid #222;outline-offset:2px}
 .px-index button.on{color:#000}
 .px-kws button.on{border-bottom:2px solid currentColor;font-weight:600}
-.px-theme > button.on{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.px-theme .tn{text-decoration:underline dashed #aaa;text-decoration-thickness:1px;text-underline-offset:5px}
+.px-theme > button:hover .tn{text-decoration-color:#555}
+.px-theme > button.on .tn{text-decoration:underline solid #222;text-decoration-thickness:2px}
 .px-dot{width:.62em;height:.62em;border-radius:50%;display:inline-block;flex:none}
 .px-dot[data-a=S]{background:var(--S)}.px-dot[data-a=P]{background:var(--P)}.px-dot[data-a=T]{background:var(--T)}
 #px-status{font-size:.88em;color:#666;margin:0 0 .3rem}
@@ -4141,7 +4143,7 @@ const nav=document.querySelector(".px-index"),list=document.getElementById("px-l
 let sel=null; // {kind:"t"|"k", id}
 const has=(p,s)=>!s||(s.kind==="t"?p.g.includes(s.id):p.w.split(" ").includes(s.id));
 const n=s=>P.filter(p=>has(p,s)).length;
-nav.innerHTML=THEMES.map(t=>`<div class="px-theme"><button data-kind="t" data-id="${t.id}"><i class="px-dot" data-a="${t.id}"></i>${t.name} <span class="n">${n({kind:"t",id:t.id})}</span></button>`+
+nav.innerHTML=THEMES.map(t=>`<div class="px-theme"><button data-kind="t" data-id="${t.id}"><i class="px-dot" data-a="${t.id}"></i><span class="tn">${t.name}</span> <span class="n">${n({kind:"t",id:t.id})}</span></button>`+
   (t.kws.length?`<div class="px-kws">${t.kws.map(k=>`<button data-kind="k" data-id="${k}">${KW[k]}</button>`).join("")}</div>`:"")+`</div>`).join("");
 function render(){
   const items=P.filter(p=>has(p,sel));
